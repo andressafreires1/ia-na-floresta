@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 8: Projeto caderno de vendas · IA na Floresta</title>
+<meta name="description" content="Material do Lab Digital da Amazônia: IA no dia a dia, nos estudos, nos negócios locais e no trabalho.">
+<link rel="icon" href="assets/img/icone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3d34">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+<a class="marca" href="index.html" title="Início"><span class="selo">Lab Digital da Amazônia</span><span class="nome">IA na Floresta</span></a>
+<button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Seções"><a href="comece-aqui.html">Comece aqui</a><a href="aula-do-dia.html">Aula do dia</a><a href="deepseek.html">DeepSeek</a><a href="guias.html">Guias</a><a href="exercicios.html">Exercícios</a><a href="programacao.html" class="ativo" aria-current="page">Programação</a><a href="criancas.html">Crianças</a><a href="etica.html">Ética</a><a href="biblioteca.html">Biblioteca</a><a href="mentorias.html">Mentorias</a></nav>
+</div></header>
+<main id="conteudo">
+<section class="hero hero-pagina"><div class="wrap">
+<div class="rotulo">Programação · Aula 8 de 8</div>
+<h1>Projeto: <span class="destaque">caderno de vendas</span></h1>
+<p class="sub">Juntar tudo o que você aprendeu num programa útil para a associação ou para o seu negócio.</p>
+
+</div><svg class="rio" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 220 20, 420 110, 720 64 S 1180 20, 1440 58 L1440 120 L0 120 Z" fill="#15302a" opacity=".55"/><path d="M0 92 C 260 52, 520 128, 820 88 S 1240 60, 1440 86 L1440 120 L0 120 Z" fill="#39a46a" opacity=".22"/><path d="M0 104 C 300 84, 600 124, 900 102 S 1300 90, 1440 104 L1440 120 L0 120 Z" fill="#f4f1e9"/></svg></section>
+
+<section class="secao"><div class="wrap estreito">
+
+<div class="objetivo"><span class="rotulo">Objetivo</span><p>Construir, em três etapas, um programa que registra as vendas do dia, calcula o total e mostra o produto mais vendido.</p></div>
+
+<h2>Etapa 1: as vendas do dia</h2>
+<p>Cada venda tem três informações: produto, preço e quantidade. Vamos guardar cada venda como um <strong>grupinho</strong> entre parênteses (em Python, isso se chama tupla) e todas as vendas numa lista.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="17" aria-label="Código Python">vendas = [
+    ("farinha", 10, 4),
+    ("açaí", 12, 6),
+    ("colar", 25, 3),
+    ("farinha", 10, 8),
+    ("cesta", 87, 1),
+]
+
+total = 0
+for produto, preco, quantidade in vendas:
+    valor = preco * quantidade
+    total = total + valor
+    print(f"{produto:&lt;10} {quantidade:&gt;3} x R$ {preco:&gt;6.2f} = R$ {valor:&gt;7.2f}")
+
+print("-" * 42)
+print(f"Total do dia: R$ {total:.2f}")</textarea><div class="saida" aria-live="polite"></div></div>
+<div class="caixa nota"><span class="rotulo">Detalhe</span>O <code>:&lt;10</code> e o <code>:&gt;6.2f</code> só servem para alinhar as colunas, como numa tabela. Experimente tirar e veja a diferença.</div>
+
+<h2>Etapa 2: o mais vendido</h2>
+<p>Agora vamos somar a quantidade de cada produto. Para isso usamos um <strong>dicionário</strong>, que guarda pares de "nome e valor", como uma lista de contatos: o nome do produto e a quantidade vendida.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="21" aria-label="Código Python">vendas = [
+    ("farinha", 10, 4),
+    ("açaí", 12, 6),
+    ("colar", 25, 3),
+    ("farinha", 10, 8),
+    ("cesta", 87, 1),
+]
+
+por_produto = {}
+for produto, preco, quantidade in vendas:
+    if produto in por_produto:
+        por_produto[produto] = por_produto[produto] + quantidade
+    else:
+        por_produto[produto] = quantidade
+
+for produto in por_produto:
+    print(f"{produto}: {por_produto[produto]} vendidos")
+
+mais_vendido = max(por_produto, key=por_produto.get)
+print(f"O mais vendido foi: {mais_vendido}")</textarea><div class="saida" aria-live="polite"></div></div>
+
+<h2>Etapa 3: registrar as vendas perguntando</h2>
+<p>Por fim, o programa pergunta cada venda até a pessoa escrever <strong>fim</strong>. O comando <code>break</code> interrompe a repetição.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="17" aria-label="Código Python">vendas = []
+
+while True:
+    produto = input("Produto (ou fim para encerrar): ")
+    if produto == "fim":
+        break
+    preco = float(input("Preço: "))
+    quantidade = int(input("Quantidade: "))
+    vendas.append((produto, preco, quantidade))
+
+total = 0
+for produto, preco, quantidade in vendas:
+    total = total + preco * quantidade
+
+print(f"Vendas registradas: {len(vendas)}")
+print(f"Total do dia: R$ {total:.2f}")</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="farinha, 10, 4, açaí, 12, 6, colar, 25, 3, fim" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+
+<h2>Desafios para continuar</h2>
+<div class="exercicio">
+<div class="cab"><h3>Melhore o caderno de vendas</h3><span class="nivel">Árvore</span></div>
+<p>Escolha um ou mais desafios. Não existe uma resposta única: cada pessoa resolve do seu jeito.</p>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Mostrar também o produto que deu mais dinheiro (não só o que vendeu mais unidades)</span></label></li>
+<li><label><input type="checkbox"><span>Criar uma função <code>resumo(vendas)</code> que mostra o relatório completo</span></label></li>
+<li><label><input type="checkbox"><span>Avisar quando o total do dia passar de uma meta, por exemplo R$ 300</span></label></li>
+<li><label><input type="checkbox"><span>Adaptar o programa para as vendas de verdade de alguém da comunidade</span></label></li>
+</ul>
+</div>
+
+<h2>Você terminou a trilha</h2>
+<p class="lead">Em oito aulas você aprendeu o que todo programador aprende no começo: mostrar, guardar, perguntar, decidir, repetir, organizar em listas e criar funções. Isso é a base de qualquer programa, inclusive dos que fazem a IA funcionar.</p>
+<p>Para continuar, veja as sugestões de cursos gratuitos na página <a href="programacao.html">Programação</a> e mostre o seu caderno de vendas no encontro de programação das <a href="mentorias.html">mentorias</a>.</p>
+
+<h2>Peça ajuda à IA, do jeito certo</h2>
+<div class="pedido"><div class="pedido-topo"><span class="pedido-titulo">Próximo projeto</span></div><pre>Terminei uma trilha de Python básico: print, variáveis, input, if, for, while, listas, funções e um pouco de dicionário. Me sugira 3 projetos pequenos para eu fazer sozinho, úteis para a minha comunidade, no Amazonas, do mais fácil ao mais difícil. Só descreva os projetos e o que cada um deve fazer, sem o código.</pre></div>
+
+<div class="ir-alem" id="ir-alem"><div class="rotulo">Para ir além</div><h2>Leia, assista e pratique</h2><p class="mudo">Estes materiais ficam na internet e abrem em outra aba. Mais materiais na <a href="biblioteca.html">Biblioteca</a>.</p><div class="recursos"><a class="recurso" href="https://www.youtube.com/playlist?list=PLUukMN0DTKCtbzhbYe2jdF4cr8MOWClXc" target="_blank" rel="noopener" data-tipo="Vídeo"><span class="tipo tipo-vídeo">Vídeo</span><strong>Python para Zumbis (playlist)</strong><span class="fonte">Fernando Masanori · YouTube</span><span class="desc">Curso clássico de Python para quem está começando, em português.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.programiz.com/python-programming/online-compiler/" target="_blank" rel="noopener" data-tipo="Ferramenta"><span class="tipo tipo-ferramenta">Ferramenta</span><strong>Editor de Python online</strong><span class="fonte">Programiz</span><span class="desc">Escreva e rode Python no navegador, sem instalar nada.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://appinventor.mit.edu/" target="_blank" rel="noopener" data-tipo="Ferramenta"><span class="tipo tipo-ferramenta">Ferramenta</span><strong>MIT App Inventor</strong><span class="fonte">MIT</span><span class="desc">Crie aplicativos para celular Android montando blocos. Tem tutoriais e interface em português.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.cursoemvideo.com/curso/python-3-mundo-2/" target="_blank" rel="noopener" data-tipo="Curso"><span class="tipo tipo-curso">Curso</span><strong>Python 3, Mundo 2: Estruturas de controle</strong><span class="fonte">Curso em Vídeo</span><span class="desc">if, for e while, com muitos exercícios.</span><span class="idade">A partir de 13 anos</span></a></div></div>
+<label class="feito"><input type="checkbox"> Terminei a aula 8 e a trilha</label>
+<div class="aula-nav"><a href="prog-07.html"><span>Aula anterior</span>Funções</a><a class="prox" href="mentorias.html"><span>Próximo</span>Mentorias</a></div>
+</div></section>
+
+</main>
+<footer class="rodape"><div class="wrap">
+<div class="rotulo" style="color:var(--broto)">Quem faz</div>
+<div class="logos">
+<span class="lab">Lab Digital da Amazônia</span>
+<a href="sobre.html" title="Caribí Amazônia"><img src="assets/img/caribi.png" alt="Caribí Amazônia"></a>
+<a class="selo-dd" href="sobre.html" title="diversiData"><svg class="logo-dd" viewBox="186 362 710 360" role="img" aria-label="diversiData" xmlns="http://www.w3.org/2000/svg"><text x="540" y="505" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="190" letter-spacing="-3.8" fill="#141414">DIVERSI</text><g transform="translate(245.5 575) scale(19)"><rect x="5.5" y="-1.5" width="25.5" height="5.5" fill="#c4aaf0"/><g fill="#141414"><rect x="0" y="0" width="4.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="4" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="4.02" height="1.02"/><rect x="7" y="0" width="3.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="10" y="1" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="10" y="2" width="1.02" height="1.02"/><rect x="6" y="3" width="5.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="0" width="5.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="14" y="4" width="1.02" height="1.02"/><rect x="14" y="5" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="19" y="0" width="3.02" height="1.02"/><rect x="18" y="1" width="1.02" height="1.02"/><rect x="22" y="1" width="1.02" height="1.02"/><rect x="18" y="2" width="1.02" height="1.02"/><rect x="22" y="2" width="1.02" height="1.02"/><rect x="18" y="3" width="5.02" height="1.02"/><rect x="18" y="4" width="1.02" height="1.02"/><rect x="22" y="4" width="1.02" height="1.02"/><rect x="18" y="5" width="1.02" height="1.02"/><rect x="22" y="5" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="22" y="6" width="1.02" height="1.02"/><rect x="27" y="0" width="1.02" height="1.02"/><rect x="27" y="1" width="1.02" height="1.02"/><rect x="25" y="2" width="5.02" height="1.02"/><rect x="27" y="3" width="1.02" height="1.02"/><rect x="27" y="4" width="1.02" height="1.02"/></g></g></svg></a>
+</div>
+<p style="max-width:760px">Material da 2ª edição do Lab Digital da Amazônia, projeto IA na Floresta, feito com carinho para quatro comunidades indígenas do Amazonas. Co-liderado por Andressa Freires (diversiData) e José Netto (Caribí Amazônia), com parceria institucional do Instituto Unidos pela Terra.</p>
+<p><a href="sobre.html">Quem faz</a> &nbsp;·&nbsp; <a href="quem-ensina.html">Para quem ensina</a> &nbsp;·&nbsp; <a href="abordagem.html">Como este material ensina</a> &nbsp;·&nbsp; <a href="primeiros-passos.html">Primeiros passos no computador</a> &nbsp;·&nbsp; <a href="essencial.html">O essencial</a> &nbsp;·&nbsp; <a href="traducoes.html">Traduções</a> &nbsp;·&nbsp; <a class="so-web" href="instalar.html">Instalar o app</a></p>
+<div class="linha-final"><span>Uso livre para fins educativos e comunitários. Dezembro de 2026.</span><span>Este portal funciona sem internet. As IAs precisam de internet.</span></div>
+</div></footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/python.js"></script>
+</body>
+</html>

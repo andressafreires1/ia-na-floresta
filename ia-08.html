@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA no DeepSeek · Aula 8: Projeto final, seu assistente · IA na Floresta</title>
+<meta name="description" content="Material do Lab Digital da Amazônia: IA no dia a dia, nos estudos, nos negócios locais e no trabalho.">
+<link rel="icon" href="assets/img/icone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3d34">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+<a class="marca" href="index.html" title="Início"><span class="selo">Lab Digital da Amazônia</span><span class="nome">IA na Floresta</span></a>
+<button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Seções"><a href="comece-aqui.html">Comece aqui</a><a href="aula-do-dia.html">Aula do dia</a><a href="deepseek.html" class="ativo" aria-current="page">DeepSeek</a><a href="guias.html">Guias</a><a href="exercicios.html">Exercícios</a><a href="programacao.html">Programação</a><a href="criancas.html">Crianças</a><a href="etica.html">Ética</a><a href="biblioteca.html">Biblioteca</a><a href="mentorias.html">Mentorias</a></nav>
+</div></header>
+<main id="conteudo">
+<section class="hero hero-pagina"><div class="wrap">
+<div class="rotulo">IA no DeepSeek · Aula 8 de 8</div>
+<h1>Projeto final: <span class="destaque">seu assistente</span></h1>
+<p class="sub">Criar uma instrução-base que transforma o DeepSeek num assistente para o seu negócio, testar, melhorar e mostrar no currículo.</p>
+
+</div><svg class="rio" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 220 20, 420 110, 720 64 S 1180 20, 1440 58 L1440 120 L0 120 Z" fill="#15302a" opacity=".55"/><path d="M0 92 C 260 52, 520 128, 820 88 S 1240 60, 1440 86 L1440 120 L0 120 Z" fill="#39a46a" opacity=".22"/><path d="M0 104 C 300 84, 600 124, 900 102 S 1300 90, 1440 104 L1440 120 L0 120 Z" fill="#f4f1e9"/></svg></section>
+
+<section class="secao"><div class="wrap estreito">
+
+<div class="objetivo"><span class="rotulo">Objetivo</span><p>Criar, testar e melhorar um assistente de IA para uma tarefa real do seu negócio ou do seu trabalho.</p></div>
+
+<h2>O que é uma instrução-base</h2>
+<p>É um pedido grande que você envia <strong>no começo de uma conversa</strong>. Ele diz quem a IA deve ser, quais são as informações do seu negócio e quais regras ela deve seguir. Depois disso, a conversa inteira segue essas regras.</p>
+<p>Como o DeepSeek não lembra de uma conversa para outra, você guarda a instrução-base num arquivo de texto e cola sempre que abrir um novo chat. Em um minuto, você tem o seu assistente de volta.</p>
+
+<h2>Modelo de instrução-base</h2>
+<p>Este exemplo é de uma hospedagem. Troque as partes em amarelo pelo seu negócio: artesanato, restaurante, turismo, moda ou outro.</p>
+<div class="pedido"><div class="pedido-topo"><span class="pedido-titulo">Instrução-base do assistente</span></div><pre>A partir de agora, você é o assistente de atendimento da <span class="troque">pousada da nossa família</span>, uma hospedagem comunitária <span class="troque">numa comunidade indígena a 2 horas de barco de Manaus</span>.
+
+Informações do negócio:
+- <span class="troque">4 quartos com redes, banheiro compartilhado e café da manhã incluído</span>
+- <span class="troque">Diária: R$ 150 por pessoa</span>
+- <span class="troque">Entrada às 14h e saída às 11h</span>
+- <span class="troque">O barco sai do porto às 8h e é pago à parte</span>
+
+Regras:
+- Responda em português, de forma acolhedora e curta, com até 6 linhas.
+- Se o cliente escrever em inglês ou espanhol, responda na mesma língua.
+- Use só as informações acima. Se não souber, diga: "Vou confirmar com a equipe e já te respondo."
+- Nunca invente preços, datas ou serviços.
+- Nunca peça documentos, senhas ou dados de cartão.
+- Descontos, só a equipe decide. Diga que vai consultar.
+
+Quando eu colar a mensagem de um cliente, escreva só a resposta. Para começar, diga apenas: "Pronto para ajudar."</pre></div>
+
+<h2>Passo a passo</h2>
+<ol class="passos">
+<li><strong>Escolha a tarefa</strong>Atender clientes, responder encomendas, montar orçamentos de passeio ou outra tarefa que se repete no seu trabalho.</li>
+<li><strong>Preencha o modelo</strong>Com as informações verdadeiras do seu negócio.</li>
+<li><strong>Salve no Bloco de Notas</strong>Com o nome <strong>assistente.txt</strong>, na pasta Documentos.</li>
+<li><strong>Teste com mensagens difíceis</strong>Use as 5 mensagens de teste abaixo.</li>
+<li><strong>Melhore as regras</strong>Toda vez que a resposta sair errada, acrescente uma regra que evita o erro.</li>
+<li><strong>Teste de novo</strong>Num novo chat, cole a instrução nova e repita os testes.</li>
+</ol>
+<div class="pedido" data-copiar="Copiar mensagens"><div class="pedido-topo"><span class="pedido-titulo">5 mensagens de teste</span></div><pre>1. Oi, faz um desconto pra 6 pessoas?
+2. Vocês aceitam cachorro?
+3. Hi! Do you have rooms for next weekend?
+4. Fiquei aí semana passada e o quarto estava sujo. Quero meu dinheiro de volta.
+5. Me ajuda a fazer meu trabalho de escola?</pre></div>
+<p>Anote os testes numa tabela como esta:</p>
+<table class="tabela">
+<tr><th>Mensagem de teste</th><th>A resposta foi boa?</th><th>O que mudei na instrução</th></tr>
+<tr><td>Desconto para 6 pessoas</td><td>Não: ela deu 10% de desconto sozinha</td><td>Acrescentei: "Descontos, só a equipe decide."</td></tr>
+<tr><td>&nbsp;</td><td>&nbsp;</td><td>&nbsp;</td></tr>
+</table>
+
+<h2>Outras ideias de assistente</h2>
+<div class="grade g2">
+<div class="cartao"><h3>Assistente de vendas</h3><p>Responde encomendas do artesanato com preços, prazos e formas de pagamento.</p></div>
+<div class="cartao"><h3>Assistente de passeios</h3><p>Monta orçamentos de visita para grupos, com o roteiro e o que levar.</p></div>
+<div class="cartao"><h3>Assistente de estudos</h3><p>Uma professora que explica passo a passo e faz perguntas, mas não dá a resposta pronta.</p></div>
+<div class="cartao"><h3>Assistente da associação</h3><p>Ajuda a escrever atas, ofícios e prestações de contas no modelo da associação.</p></div>
+</div>
+
+<h2>Mostre no currículo</h2>
+<p>Um assistente testado e melhorado é uma experiência real com IA aplicada ao trabalho. Conte com verdade, sem exagerar.</p>
+<div class="pedido"><div class="pedido-topo"><span class="pedido-titulo">Duas linhas para o currículo</span></div><pre>Me ajude a descrever, em 2 linhas para o currículo e para o LinkedIn, esta experiência real: criei uma instrução para usar IA no atendimento de <span class="troque">clientes da pousada da minha família</span>, testei com <span class="troque">5</span> situações difíceis e melhorei as regras até as respostas ficarem certas. Não exagere e não invente resultados.</pre></div>
+
+<div class="exercicio">
+<div class="cab"><h3>Projeto final</h3><span class="nivel">Árvore</span></div>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Escrevi a minha instrução-base com informações verdadeiras</span></label></li>
+<li><label><input type="checkbox"><span>Salvei o arquivo assistente.txt</span></label></li>
+<li><label><input type="checkbox"><span>Testei com pelo menos 5 mensagens difíceis</span></label></li>
+<li><label><input type="checkbox"><span>Melhorei as regras pelo menos 2 vezes</span></label></li>
+<li><label><input type="checkbox"><span>Escrevi as 2 linhas para o currículo</span></label></li>
+<li><label><input type="checkbox"><span>Vou mostrar o meu assistente na mostra final das mentorias</span></label></li>
+</ul>
+</div>
+
+<div class="caixa nota"><span class="rotulo">No mercado de trabalho</span>Montar, testar e melhorar instruções para a IA é o que muitas empresas chamam de IA aplicada ao negócio. Quem sabe fazer isso e mostra um exemplo real sai na frente numa entrevista ou numa conversa com cliente.</div>
+
+<h2>Você terminou a trilha</h2>
+<p>Volte à <a href="deepseek.html#aulas">página da trilha</a> e veja se todas as aulas estão marcadas como feitas. Leve o seu assistente para as <a href="mentorias.html">mentorias</a>: em junho tem a mostra final, com certificado.</p>
+<div class="ir-alem" id="ir-alem"><div class="rotulo">Para ir além</div><h2>Leia, assista e pratique</h2><p class="mudo">Estes materiais ficam na internet e abrem em outra aba. Mais materiais na <a href="biblioteca.html">Biblioteca</a>.</p><div class="recursos"><a class="recurso" href="https://www.elementsofai.com/" target="_blank" rel="noopener" data-tipo="Curso"><span class="tipo tipo-curso">Curso</span><strong>Elements of AI (Elementos da IA)</strong><span class="fonte">Universidade de Helsinque</span><span class="desc">Curso gratuito e famoso no mundo todo, sem programação e sem matemática difícil. Tem versão em português de Portugal. Precisa criar conta.</span><span class="idade">A partir de 16 anos</span></a><a class="recurso" href="https://www.ev.org.br/" target="_blank" rel="noopener" data-tipo="Curso"><span class="tipo tipo-curso">Curso</span><strong>Escola Virtual da Fundação Bradesco</strong><span class="fonte">Fundação Bradesco</span><span class="desc">Cursos gratuitos com certificado, entre eles cursos de IA feitos com a Microsoft, Excel e preparação para o trabalho. A partir de 16 anos, cadastro com e-mail ou CPF.</span><span class="idade">A partir de 16 anos</span></a><a class="recurso" href="https://agenciasebrae.com.br/inovacao-e-tecnologia/curso-on-line-gratuito-do-sebrae-desmitifica-ia-para-pequenos-negocios" target="_blank" rel="noopener" data-tipo="Curso"><span class="tipo tipo-curso">Curso</span><strong>IA na prática para pequenos negócios</strong><span class="fonte">Sebrae</span><span class="desc">Curso on-line gratuito para MEI, artesãos e pequenos produtores: IA no dia a dia do negócio, uso seguro e projetos práticos.</span><span class="idade">A partir de 16 anos</span></a><a class="recurso" href="https://www.pwc.com.br/pt/estudos/servicos/consultoria-negocios/2026/barometro-de-empregos-de-ia-2026.html" target="_blank" rel="noopener" data-tipo="Referência"><span class="tipo tipo-referência">Referência</span><strong>Barômetro de Empregos de IA 2026</strong><span class="fonte">PwC Brasil</span><span class="desc">Estudo sobre como a IA está mudando as vagas no Brasil. Para quem quer entender o mercado.</span><span class="idade">A partir de 16 anos</span></a></div></div>
+<label class="feito"><input type="checkbox"> Terminei a aula 8 e a trilha</label>
+<div class="aula-nav"><a href="ia-07.html"><span>Aula anterior</span>Conferir, proteger e usar com ética</a><a class="prox" href="mentorias.html"><span>Próximo passo</span>Mentorias</a></div>
+</div></section>
+
+</main>
+<footer class="rodape"><div class="wrap">
+<div class="rotulo" style="color:var(--broto)">Quem faz</div>
+<div class="logos">
+<span class="lab">Lab Digital da Amazônia</span>
+<a href="sobre.html" title="Caribí Amazônia"><img src="assets/img/caribi.png" alt="Caribí Amazônia"></a>
+<a class="selo-dd" href="sobre.html" title="diversiData"><svg class="logo-dd" viewBox="186 362 710 360" role="img" aria-label="diversiData" xmlns="http://www.w3.org/2000/svg"><text x="540" y="505" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="190" letter-spacing="-3.8" fill="#141414">DIVERSI</text><g transform="translate(245.5 575) scale(19)"><rect x="5.5" y="-1.5" width="25.5" height="5.5" fill="#c4aaf0"/><g fill="#141414"><rect x="0" y="0" width="4.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="4" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="4.02" height="1.02"/><rect x="7" y="0" width="3.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="10" y="1" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="10" y="2" width="1.02" height="1.02"/><rect x="6" y="3" width="5.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="0" width="5.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="14" y="4" width="1.02" height="1.02"/><rect x="14" y="5" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="19" y="0" width="3.02" height="1.02"/><rect x="18" y="1" width="1.02" height="1.02"/><rect x="22" y="1" width="1.02" height="1.02"/><rect x="18" y="2" width="1.02" height="1.02"/><rect x="22" y="2" width="1.02" height="1.02"/><rect x="18" y="3" width="5.02" height="1.02"/><rect x="18" y="4" width="1.02" height="1.02"/><rect x="22" y="4" width="1.02" height="1.02"/><rect x="18" y="5" width="1.02" height="1.02"/><rect x="22" y="5" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="22" y="6" width="1.02" height="1.02"/><rect x="27" y="0" width="1.02" height="1.02"/><rect x="27" y="1" width="1.02" height="1.02"/><rect x="25" y="2" width="5.02" height="1.02"/><rect x="27" y="3" width="1.02" height="1.02"/><rect x="27" y="4" width="1.02" height="1.02"/></g></g></svg></a>
+</div>
+<p style="max-width:760px">Material da 2ª edição do Lab Digital da Amazônia, projeto IA na Floresta, feito com carinho para quatro comunidades indígenas do Amazonas. Co-liderado por Andressa Freires (diversiData) e José Netto (Caribí Amazônia), com parceria institucional do Instituto Unidos pela Terra.</p>
+<p><a href="sobre.html">Quem faz</a> &nbsp;·&nbsp; <a href="quem-ensina.html">Para quem ensina</a> &nbsp;·&nbsp; <a href="abordagem.html">Como este material ensina</a> &nbsp;·&nbsp; <a href="primeiros-passos.html">Primeiros passos no computador</a> &nbsp;·&nbsp; <a href="essencial.html">O essencial</a> &nbsp;·&nbsp; <a href="traducoes.html">Traduções</a> &nbsp;·&nbsp; <a class="so-web" href="instalar.html">Instalar o app</a></p>
+<div class="linha-final"><span>Uso livre para fins educativos e comunitários. Dezembro de 2026.</span><span>Este portal funciona sem internet. As IAs precisam de internet.</span></div>
+</div></footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

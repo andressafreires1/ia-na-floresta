@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 4: Tomar decisões · IA na Floresta</title>
+<meta name="description" content="Material do Lab Digital da Amazônia: IA no dia a dia, nos estudos, nos negócios locais e no trabalho.">
+<link rel="icon" href="assets/img/icone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3d34">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+<a class="marca" href="index.html" title="Início"><span class="selo">Lab Digital da Amazônia</span><span class="nome">IA na Floresta</span></a>
+<button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Seções"><a href="comece-aqui.html">Comece aqui</a><a href="aula-do-dia.html">Aula do dia</a><a href="deepseek.html">DeepSeek</a><a href="guias.html">Guias</a><a href="exercicios.html">Exercícios</a><a href="programacao.html" class="ativo" aria-current="page">Programação</a><a href="criancas.html">Crianças</a><a href="etica.html">Ética</a><a href="biblioteca.html">Biblioteca</a><a href="mentorias.html">Mentorias</a></nav>
+</div></header>
+<main id="conteudo">
+<section class="hero hero-pagina"><div class="wrap">
+<div class="rotulo">Programação · Aula 4 de 8</div>
+<h1>Tomar <span class="destaque">decisões</span></h1>
+<p class="sub">if, elif e else: o programa escolhe o caminho de acordo com a situação.</p>
+
+</div><svg class="rio" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 220 20, 420 110, 720 64 S 1180 20, 1440 58 L1440 120 L0 120 Z" fill="#15302a" opacity=".55"/><path d="M0 92 C 260 52, 520 128, 820 88 S 1240 60, 1440 86 L1440 120 L0 120 Z" fill="#39a46a" opacity=".22"/><path d="M0 104 C 300 84, 600 124, 900 102 S 1300 90, 1440 104 L1440 120 L0 120 Z" fill="#f4f1e9"/></svg></section>
+
+<section class="secao"><div class="wrap estreito">
+
+<div class="objetivo"><span class="rotulo">Objetivo</span><p>Fazer o programa decidir o que fazer, comparando valores.</p></div>
+
+<h2>Se... senão...</h2>
+<p>A gente decide o tempo todo: <em>se</em> estiver chovendo, levo a capa; <em>senão</em>, não levo. Em Python, <code>if</code> quer dizer "se" e <code>else</code> quer dizer "senão".</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="6" aria-label="Código Python">media = 6.5
+if media &gt;= 6:
+    print("Aprovado!")
+else:
+    print("Precisa de recuperação.")</textarea><div class="saida" aria-live="polite"></div></div>
+<div class="caixa cuidado"><span class="rotulo">Muito importante</span>Repare nos <strong>dois-pontos</strong> no fim da linha do <code>if</code> e do <code>else</code>, e nos <strong>4 espaços</strong> no começo das linhas de dentro. Esse recuo diz ao Python o que faz parte de cada caminho.</div>
+
+<h2>Comparações</h2>
+<table class="tabela">
+<tr><th>Sinal</th><th>Quer dizer</th><th>Exemplo</th></tr>
+<tr><td><code>==</code></td><td>igual a</td><td><code>resposta == "sim"</code></td></tr>
+<tr><td><code>!=</code></td><td>diferente de</td><td><code>dia != "domingo"</code></td></tr>
+<tr><td><code>&gt;</code> e <code>&lt;</code></td><td>maior e menor que</td><td><code>idade &gt; 17</code></td></tr>
+<tr><td><code>&gt;=</code> e <code>&lt;=</code></td><td>maior ou igual, menor ou igual</td><td><code>nota &gt;= 6</code></td></tr>
+</table>
+<p>Atenção: um <code>=</code> guarda um valor. Dois <code>==</code> comparam.</p>
+
+<h2>Vários caminhos com elif</h2>
+<p>O <code>elif</code> quer dizer "senão, se". Exemplo: desconto para quem compra muita farinha.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="12" aria-label="Código Python">quilos = int(input("Quantos quilos de farinha? "))
+if quilos &gt;= 50:
+    desconto = 0.10
+elif quilos &gt;= 20:
+    desconto = 0.05
+else:
+    desconto = 0
+preco = quilos * 10
+total = preco - preco * desconto
+print(f"Desconto: {desconto * 100:.0f}%")
+print(f"Total: R$ {total:.2f}")</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="30" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+<div class="caixa nota"><span class="rotulo">Experimente</span>Rode com 10, com 30 e com 60 quilos na caixa de entradas. O programa escolhe um caminho diferente em cada vez.</div>
+
+<h2>E, ou</h2>
+<p>Dá para juntar condições: <code>and</code> (as duas precisam ser verdade) e <code>or</code> (basta uma).</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="7" aria-label="Código Python">idade = int(input("Idade: "))
+autorizacao = input("Tem autorização do responsável? (sim/não) ")
+if idade &gt;= 18 or autorizacao == "sim":
+    print("Pode criar a conta na IA.")
+else:
+    print("Precisa da autorização de um responsável.")</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="16, sim" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+
+<h2>Exercícios</h2>
+<div class="exercicio">
+<div class="cab"><h3>1. Par ou ímpar</h3><span class="nivel">Semente</span></div>
+<p>Pergunte um número e diga se ele é par ou ímpar. Dica: um número é par quando o resto da divisão por 2 é zero (<code>numero % 2 == 0</code>).</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">numero = int(input("Digite um número: "))</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="7" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">numero = int(input("Digite um número: "))
+if numero % 2 == 0:
+    print("É par.")
+else:
+    print("É ímpar.")</pre></details>
+</div>
+<div class="exercicio">
+<div class="cab"><h3>2. Frete do barco</h3><span class="nivel">Broto</span></div>
+<p>Uma entrega custa R$ 15 até 20 km, R$ 25 até 50 km e R$ 40 acima disso. Pergunte a distância e mostre o frete.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">km = float(input("Distância em km: "))</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="35" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">km = float(input("Distância em km: "))
+if km &lt;= 20:
+    frete = 15
+elif km &lt;= 50:
+    frete = 25
+else:
+    frete = 40
+print(f"Frete: R$ {frete}")</pre></details>
+</div>
+
+<h2>Peça ajuda à IA, do jeito certo</h2>
+<div class="pedido"><div class="pedido-topo"><span class="pedido-titulo">Revisar meu código</span></div><pre>Estou aprendendo if, elif e else em Python. Revise o meu código abaixo. Não reescreva: me diga se tem algum erro de lógica e me faça uma pergunta que me ajude a encontrar o problema sozinho.
+<span class="troque">cole o seu código</span></pre></div>
+
+<h2>Resumo</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span><code>if</code>, <code>elif</code> e <code>else</code> escolhem caminhos</span></label></li>
+<li><label><input type="checkbox"><span>Dois-pontos no fim e 4 espaços nas linhas de dentro</span></label></li>
+<li><label><input type="checkbox"><span><code>=</code> guarda, <code>==</code> compara</span></label></li>
+<li><label><input type="checkbox"><span><code>and</code> e <code>or</code> juntam condições</span></label></li>
+</ul>
+<div class="ir-alem" id="ir-alem"><div class="rotulo">Para ir além</div><h2>Leia, assista e pratique</h2><p class="mudo">Estes materiais ficam na internet e abrem em outra aba. Mais materiais na <a href="biblioteca.html">Biblioteca</a>.</p><div class="recursos"><a class="recurso" href="https://www.youtube.com/playlist?list=PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6" target="_blank" rel="noopener" data-tipo="Vídeo"><span class="tipo tipo-vídeo">Vídeo</span><strong>Curso de Python 3, Mundo 1 (playlist)</strong><span class="fonte">Curso em Vídeo · Gustavo Guanabara</span><span class="desc">O curso de Python mais conhecido do Brasil, gratuito e em português, com exercícios.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.cursoemvideo.com/curso/python-3-mundo-2/" target="_blank" rel="noopener" data-tipo="Curso"><span class="tipo tipo-curso">Curso</span><strong>Python 3, Mundo 2: Estruturas de controle</strong><span class="fonte">Curso em Vídeo</span><span class="desc">if, for e while, com muitos exercícios.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.programiz.com/python-programming/online-compiler/" target="_blank" rel="noopener" data-tipo="Ferramenta"><span class="tipo tipo-ferramenta">Ferramenta</span><strong>Editor de Python online</strong><span class="fonte">Programiz</span><span class="desc">Escreva e rode Python no navegador, sem instalar nada.</span><span class="idade">A partir de 13 anos</span></a></div></div>
+<label class="feito"><input type="checkbox"> Terminei a aula 4</label>
+<div class="aula-nav"><a href="prog-03.html"><span>Aula anterior</span>Conversar com quem usa</a><a class="prox" href="prog-05.html"><span>Próxima aula</span>Repetir sem cansar</a></div>
+</div></section>
+
+</main>
+<footer class="rodape"><div class="wrap">
+<div class="rotulo" style="color:var(--broto)">Quem faz</div>
+<div class="logos">
+<span class="lab">Lab Digital da Amazônia</span>
+<a href="sobre.html" title="Caribí Amazônia"><img src="assets/img/caribi.png" alt="Caribí Amazônia"></a>
+<a class="selo-dd" href="sobre.html" title="diversiData"><svg class="logo-dd" viewBox="186 362 710 360" role="img" aria-label="diversiData" xmlns="http://www.w3.org/2000/svg"><text x="540" y="505" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="190" letter-spacing="-3.8" fill="#141414">DIVERSI</text><g transform="translate(245.5 575) scale(19)"><rect x="5.5" y="-1.5" width="25.5" height="5.5" fill="#c4aaf0"/><g fill="#141414"><rect x="0" y="0" width="4.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="4" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="4.02" height="1.02"/><rect x="7" y="0" width="3.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="10" y="1" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="10" y="2" width="1.02" height="1.02"/><rect x="6" y="3" width="5.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="0" width="5.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="14" y="4" width="1.02" height="1.02"/><rect x="14" y="5" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="19" y="0" width="3.02" height="1.02"/><rect x="18" y="1" width="1.02" height="1.02"/><rect x="22" y="1" width="1.02" height="1.02"/><rect x="18" y="2" width="1.02" height="1.02"/><rect x="22" y="2" width="1.02" height="1.02"/><rect x="18" y="3" width="5.02" height="1.02"/><rect x="18" y="4" width="1.02" height="1.02"/><rect x="22" y="4" width="1.02" height="1.02"/><rect x="18" y="5" width="1.02" height="1.02"/><rect x="22" y="5" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="22" y="6" width="1.02" height="1.02"/><rect x="27" y="0" width="1.02" height="1.02"/><rect x="27" y="1" width="1.02" height="1.02"/><rect x="25" y="2" width="5.02" height="1.02"/><rect x="27" y="3" width="1.02" height="1.02"/><rect x="27" y="4" width="1.02" height="1.02"/></g></g></svg></a>
+</div>
+<p style="max-width:760px">Material da 2ª edição do Lab Digital da Amazônia, projeto IA na Floresta, feito com carinho para quatro comunidades indígenas do Amazonas. Co-liderado por Andressa Freires (diversiData) e José Netto (Caribí Amazônia), com parceria institucional do Instituto Unidos pela Terra.</p>
+<p><a href="sobre.html">Quem faz</a> &nbsp;·&nbsp; <a href="quem-ensina.html">Para quem ensina</a> &nbsp;·&nbsp; <a href="abordagem.html">Como este material ensina</a> &nbsp;·&nbsp; <a href="primeiros-passos.html">Primeiros passos no computador</a> &nbsp;·&nbsp; <a href="essencial.html">O essencial</a> &nbsp;·&nbsp; <a href="traducoes.html">Traduções</a> &nbsp;·&nbsp; <a class="so-web" href="instalar.html">Instalar o app</a></p>
+<div class="linha-final"><span>Uso livre para fins educativos e comunitários. Dezembro de 2026.</span><span>Este portal funciona sem internet. As IAs precisam de internet.</span></div>
+</div></footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/python.js"></script>
+</body>
+</html>

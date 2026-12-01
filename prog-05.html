@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 5: Repetir sem cansar · IA na Floresta</title>
+<meta name="description" content="Material do Lab Digital da Amazônia: IA no dia a dia, nos estudos, nos negócios locais e no trabalho.">
+<link rel="icon" href="assets/img/icone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3d34">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+<a class="marca" href="index.html" title="Início"><span class="selo">Lab Digital da Amazônia</span><span class="nome">IA na Floresta</span></a>
+<button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Seções"><a href="comece-aqui.html">Comece aqui</a><a href="aula-do-dia.html">Aula do dia</a><a href="deepseek.html">DeepSeek</a><a href="guias.html">Guias</a><a href="exercicios.html">Exercícios</a><a href="programacao.html" class="ativo" aria-current="page">Programação</a><a href="criancas.html">Crianças</a><a href="etica.html">Ética</a><a href="biblioteca.html">Biblioteca</a><a href="mentorias.html">Mentorias</a></nav>
+</div></header>
+<main id="conteudo">
+<section class="hero hero-pagina"><div class="wrap">
+<div class="rotulo">Programação · Aula 5 de 8</div>
+<h1>Repetir <span class="destaque">sem cansar</span></h1>
+<p class="sub">for e while: o computador repete tarefas por você, quantas vezes for preciso.</p>
+
+</div><svg class="rio" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 220 20, 420 110, 720 64 S 1180 20, 1440 58 L1440 120 L0 120 Z" fill="#15302a" opacity=".55"/><path d="M0 92 C 260 52, 520 128, 820 88 S 1240 60, 1440 86 L1440 120 L0 120 Z" fill="#39a46a" opacity=".22"/><path d="M0 104 C 300 84, 600 124, 900 102 S 1300 90, 1440 104 L1440 120 L0 120 Z" fill="#f4f1e9"/></svg></section>
+
+<section class="secao"><div class="wrap estreito">
+
+<div class="objetivo"><span class="rotulo">Objetivo</span><p>Usar repetições para fazer o computador trabalhar muitas vezes com poucas linhas de código.</p></div>
+
+<h2>O for repete um número certo de vezes</h2>
+<p>O <code>range(1, 6)</code> gera os números de 1 até 5 (o último número não entra). O <code>for</code> passa por cada um deles.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">for numero in range(1, 6):
+    print(numero)</textarea><div class="saida" aria-live="polite"></div></div>
+<p>Com isso, a tabuada inteira cabe em três linhas:</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">n = 7
+for i in range(1, 11):
+    print(f"{n} x {i} = {n * i}")</textarea><div class="saida" aria-live="polite"></div></div>
+
+<h2>Somar ao longo da repetição</h2>
+<p>Um truque muito usado: começar uma variável com zero e ir somando a cada volta. Exemplo: as vendas da semana.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="7" aria-label="Código Python">total = 0
+for dia in range(1, 8):
+    venda = int(input(f"Quanto vendeu no dia {dia}? "))
+    total = total + venda
+print(f"Total da semana: R$ {total}")
+print(f"Média por dia: R$ {total / 7:.2f}")</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="20, 35, 0, 50, 40, 60, 30" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+
+<h2>O while repete enquanto for verdade</h2>
+<p>O <code>while</code> quer dizer "enquanto". Ele repete enquanto a condição continuar verdadeira.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="6" aria-label="Código Python">peixes = 0
+while peixes &lt; 5:
+    peixes = peixes + 1
+    print(f"Pescou o peixe número {peixes}")
+print("Rede cheia! Hora de voltar.")</textarea><div class="saida" aria-live="polite"></div></div>
+<div class="caixa cuidado"><span class="rotulo">Cuidado com a repetição sem fim</span>Se a condição do <code>while</code> nunca ficar falsa, o programa repete para sempre. Por isso, alguma coisa dentro do <code>while</code> precisa mudar a cada volta, como o <code>peixes = peixes + 1</code> acima.</div>
+
+<h2>Exercícios</h2>
+<div class="exercicio">
+<div class="cab"><h3>1. Contagem regressiva</h3><span class="nivel">Semente</span></div>
+<p>Mostre os números de 10 até 1 e depois a mensagem "Feliz Ano Novo!". Dica: <code>range(10, 0, -1)</code> conta para trás.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">for n in range(10, 0, -1):
+    print(n)</textarea><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">for n in range(10, 0, -1):
+    print(n)
+print("Feliz Ano Novo!")</pre></details>
+</div>
+<div class="exercicio">
+<div class="cab"><h3>2. Tabuada que você escolhe</h3><span class="nivel">Broto</span></div>
+<p>Pergunte de qual número a pessoa quer a tabuada e mostre do 1 ao 10.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">n = int(input("Tabuada de qual número? "))</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="9" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">n = int(input("Tabuada de qual número? "))
+for i in range(1, 11):
+    print(f"{n} x {i} = {n * i}")</pre></details>
+</div>
+<div class="exercicio">
+<div class="cab"><h3>3. Poupança do motor</h3><span class="nivel">Árvore</span></div>
+<p>Alguém guarda R$ 150 por mês para comprar um motor de R$ 1.200. Use um <code>while</code> para mostrar, mês a mês, quanto já foi guardado, até chegar no valor.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">guardado = 0
+mes = 0</textarea><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">guardado = 0
+mes = 0
+while guardado &lt; 1200:
+    mes = mes + 1
+    guardado = guardado + 150
+    print(f"Mês {mes}: R$ {guardado}")
+print(f"Em {mes} meses dá para comprar o motor!")</pre></details>
+</div>
+
+<h2>Peça ajuda à IA, do jeito certo</h2>
+<div class="pedido"><div class="pedido-topo"><span class="pedido-titulo">Explicar linha por linha</span></div><pre>Explique linha por linha, em palavras simples, o que este programa em Python faz. Depois me faça uma pergunta para ver se eu entendi.
+<span class="troque">cole o código</span></pre></div>
+
+<h2>Resumo</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span><code>for i in range(1, 11)</code> repete 10 vezes</span></label></li>
+<li><label><input type="checkbox"><span>Começar com <code>total = 0</code> e ir somando</span></label></li>
+<li><label><input type="checkbox"><span><code>while</code> repete enquanto a condição for verdade</span></label></li>
+<li><label><input type="checkbox"><span>Algo precisa mudar dentro do <code>while</code> para ele terminar</span></label></li>
+</ul>
+<div class="ir-alem" id="ir-alem"><div class="rotulo">Para ir além</div><h2>Leia, assista e pratique</h2><p class="mudo">Estes materiais ficam na internet e abrem em outra aba. Mais materiais na <a href="biblioteca.html">Biblioteca</a>.</p><div class="recursos"><a class="recurso" href="https://www.youtube.com/playlist?list=PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6" target="_blank" rel="noopener" data-tipo="Vídeo"><span class="tipo tipo-vídeo">Vídeo</span><strong>Curso de Python 3, Mundo 1 (playlist)</strong><span class="fonte">Curso em Vídeo · Gustavo Guanabara</span><span class="desc">O curso de Python mais conhecido do Brasil, gratuito e em português, com exercícios.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.cursoemvideo.com/curso/python-3-mundo-2/" target="_blank" rel="noopener" data-tipo="Curso"><span class="tipo tipo-curso">Curso</span><strong>Python 3, Mundo 2: Estruturas de controle</strong><span class="fonte">Curso em Vídeo</span><span class="desc">if, for e while, com muitos exercícios.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.youtube.com/playlist?list=PLUukMN0DTKCtbzhbYe2jdF4cr8MOWClXc" target="_blank" rel="noopener" data-tipo="Vídeo"><span class="tipo tipo-vídeo">Vídeo</span><strong>Python para Zumbis (playlist)</strong><span class="fonte">Fernando Masanori · YouTube</span><span class="desc">Curso clássico de Python para quem está começando, em português.</span><span class="idade">A partir de 13 anos</span></a></div></div>
+<label class="feito"><input type="checkbox"> Terminei a aula 5</label>
+<div class="aula-nav"><a href="prog-04.html"><span>Aula anterior</span>Tomar decisões</a><a class="prox" href="prog-06.html"><span>Próxima aula</span>Listas</a></div>
+</div></section>
+
+</main>
+<footer class="rodape"><div class="wrap">
+<div class="rotulo" style="color:var(--broto)">Quem faz</div>
+<div class="logos">
+<span class="lab">Lab Digital da Amazônia</span>
+<a href="sobre.html" title="Caribí Amazônia"><img src="assets/img/caribi.png" alt="Caribí Amazônia"></a>
+<a class="selo-dd" href="sobre.html" title="diversiData"><svg class="logo-dd" viewBox="186 362 710 360" role="img" aria-label="diversiData" xmlns="http://www.w3.org/2000/svg"><text x="540" y="505" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="190" letter-spacing="-3.8" fill="#141414">DIVERSI</text><g transform="translate(245.5 575) scale(19)"><rect x="5.5" y="-1.5" width="25.5" height="5.5" fill="#c4aaf0"/><g fill="#141414"><rect x="0" y="0" width="4.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="4" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="4.02" height="1.02"/><rect x="7" y="0" width="3.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="10" y="1" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="10" y="2" width="1.02" height="1.02"/><rect x="6" y="3" width="5.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="0" width="5.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="14" y="4" width="1.02" height="1.02"/><rect x="14" y="5" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="19" y="0" width="3.02" height="1.02"/><rect x="18" y="1" width="1.02" height="1.02"/><rect x="22" y="1" width="1.02" height="1.02"/><rect x="18" y="2" width="1.02" height="1.02"/><rect x="22" y="2" width="1.02" height="1.02"/><rect x="18" y="3" width="5.02" height="1.02"/><rect x="18" y="4" width="1.02" height="1.02"/><rect x="22" y="4" width="1.02" height="1.02"/><rect x="18" y="5" width="1.02" height="1.02"/><rect x="22" y="5" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="22" y="6" width="1.02" height="1.02"/><rect x="27" y="0" width="1.02" height="1.02"/><rect x="27" y="1" width="1.02" height="1.02"/><rect x="25" y="2" width="5.02" height="1.02"/><rect x="27" y="3" width="1.02" height="1.02"/><rect x="27" y="4" width="1.02" height="1.02"/></g></g></svg></a>
+</div>
+<p style="max-width:760px">Material da 2ª edição do Lab Digital da Amazônia, projeto IA na Floresta, feito com carinho para quatro comunidades indígenas do Amazonas. Co-liderado por Andressa Freires (diversiData) e José Netto (Caribí Amazônia), com parceria institucional do Instituto Unidos pela Terra.</p>
+<p><a href="sobre.html">Quem faz</a> &nbsp;·&nbsp; <a href="quem-ensina.html">Para quem ensina</a> &nbsp;·&nbsp; <a href="abordagem.html">Como este material ensina</a> &nbsp;·&nbsp; <a href="primeiros-passos.html">Primeiros passos no computador</a> &nbsp;·&nbsp; <a href="essencial.html">O essencial</a> &nbsp;·&nbsp; <a href="traducoes.html">Traduções</a> &nbsp;·&nbsp; <a class="so-web" href="instalar.html">Instalar o app</a></p>
+<div class="linha-final"><span>Uso livre para fins educativos e comunitários. Dezembro de 2026.</span><span>Este portal funciona sem internet. As IAs precisam de internet.</span></div>
+</div></footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/python.js"></script>
+</body>
+</html>

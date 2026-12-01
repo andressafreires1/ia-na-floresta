@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IA no DeepSeek · Aula 5: Dados e planilhas · IA na Floresta</title>
+<meta name="description" content="Material do Lab Digital da Amazônia: IA no dia a dia, nos estudos, nos negócios locais e no trabalho.">
+<link rel="icon" href="assets/img/icone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3d34">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+<a class="marca" href="index.html" title="Início"><span class="selo">Lab Digital da Amazônia</span><span class="nome">IA na Floresta</span></a>
+<button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Seções"><a href="comece-aqui.html">Comece aqui</a><a href="aula-do-dia.html">Aula do dia</a><a href="deepseek.html" class="ativo" aria-current="page">DeepSeek</a><a href="guias.html">Guias</a><a href="exercicios.html">Exercícios</a><a href="programacao.html">Programação</a><a href="criancas.html">Crianças</a><a href="etica.html">Ética</a><a href="biblioteca.html">Biblioteca</a><a href="mentorias.html">Mentorias</a></nav>
+</div></header>
+<main id="conteudo">
+<section class="hero hero-pagina"><div class="wrap">
+<div class="rotulo">IA no DeepSeek · Aula 5 de 8</div>
+<h1>Dados e <span class="destaque">planilhas</span></h1>
+<p class="sub">Organizar os números do negócio com a ajuda da IA, conferir as contas e montar uma planilha simples.</p>
+
+</div><svg class="rio" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 220 20, 420 110, 720 64 S 1180 20, 1440 58 L1440 120 L0 120 Z" fill="#15302a" opacity=".55"/><path d="M0 92 C 260 52, 520 128, 820 88 S 1240 60, 1440 86 L1440 120 L0 120 Z" fill="#39a46a" opacity=".22"/><path d="M0 104 C 300 84, 600 124, 900 102 S 1300 90, 1440 104 L1440 120 L0 120 Z" fill="#f4f1e9"/></svg></section>
+
+<section class="secao"><div class="wrap estreito">
+
+<div class="objetivo"><span class="rotulo">Objetivo</span><p>Pedir análises de números para a IA, conferir as contas e usar fórmulas simples numa planilha.</p></div>
+
+<h2>A IA organiza, você confere</h2>
+<p>A IA é ótima para organizar números em tabela, explicar o que eles mostram e sugerir fórmulas. Mas ela <strong>pode errar contas</strong>, principalmente com muitos números. Por isso:</p>
+<ul>
+<li>Ligue o <strong>Pensar mais</strong> quando tiver conta.</li>
+<li>Peça para ela <strong>mostrar as contas</strong>, não só o resultado.</li>
+<li>Confira os totais com a calculadora ou numa planilha. Planilha não erra conta.</li>
+</ul>
+
+<h2>Analisar as vendas</h2>
+<p>Copie o pedido abaixo, com os dados de exemplo, e envie com o Pensar mais ligado.</p>
+<div class="pedido"><div class="pedido-topo"><span class="pedido-titulo">Análise de 4 semanas</span></div><pre>Seja uma analista de dados de pequenos negócios. Abaixo estão as vendas de 4 semanas de um grupo de artesãs. Faça:
+1) uma tabela com o total vendido em reais por produto;
+2) o total de cada semana;
+3) qual produto e qual semana venderam mais;
+4) duas ideias para vender mais, com base só nestes números.
+Mostre as contas.
+
+Semana; Produto; Quantidade; Preço
+1; Colar; 12; 35
+1; Pulseira; 8; 20
+2; Colar; 9; 35
+2; Brinco; 15; 18
+3; Colar; 14; 35
+3; Pulseira; 6; 20
+4; Brinco; 20; 18
+4; Colar; 10; 35</pre></div>
+<details class="resposta"><summary>Ver as contas certas, para conferir</summary><pre class="mostrar">Por produto:
+Colar: 12 + 9 + 14 + 10 = 45 peças × R$ 35 = R$ 1.575
+Brinco: 15 + 20 = 35 peças × R$ 18 = R$ 630
+Pulseira: 8 + 6 = 14 peças × R$ 20 = R$ 280
+
+Por semana:
+Semana 1: 420 + 160 = R$ 580
+Semana 2: 315 + 270 = R$ 585
+Semana 3: 490 + 120 = R$ 610
+Semana 4: 360 + 350 = R$ 710
+
+Total das 4 semanas: R$ 2.485
+O colar é o produto que mais vende em reais. A semana 4 foi a melhor.</pre></details>
+
+<h2>Fórmulas na planilha</h2>
+<p>Você pode usar o <strong>Google Planilhas</strong> (grátis, online, com a conta Google), o Excel ou o LibreOffice. Nas planilhas em português, as fórmulas começam com <code>=</code> e usam nomes em português, como <code>SOMA</code>.</p>
+<div class="pedido"><div class="pedido-topo"><span class="pedido-titulo">Pedir a fórmula certa</span></div><pre>Estou no <span class="troque">Google Planilhas, em português</span>. Na coluna C tenho a quantidade e na coluna D o preço, da linha 2 até a linha 9. Que fórmula uso na coluna E para o total de cada linha? E para somar todos os totais? Explique cada fórmula em uma frase.</pre><div class="resultado"><strong>Para conferir:</strong> na linha 2, <code>=C2*D2</code>, e depois arraste para baixo. Para somar tudo, <code>=SOMA(E2:E9)</code>.</div></div>
+<table class="tabela">
+<tr><th>Fórmula</th><th>O que faz</th></tr>
+<tr><td><code>=SOMA(E2:E9)</code></td><td>Soma os números da E2 até a E9.</td></tr>
+<tr><td><code>=MÉDIA(E2:E9)</code></td><td>Calcula a média.</td></tr>
+<tr><td><code>=MÁXIMO(E2:E9)</code></td><td>Mostra o maior valor.</td></tr>
+<tr><td><code>=SOMASE(B2:B9;"Colar";E2:E9)</code></td><td>Soma só as linhas em que a coluna B diz "Colar".</td></tr>
+</table>
+<p class="mudo">No Google Planilhas, dependendo da configuração, o separador pode ser vírgula em vez de ponto e vírgula. Se der erro, troque.</p>
+
+<h2>Exercício</h2>
+<div class="exercicio">
+<div class="cab"><h3>Meu caderno de números</h3><span class="nivel">Árvore</span></div>
+<p>Use os números de verdade do seu negócio, ou os do exemplo acima.</p>
+<ol class="passos">
+<li><strong>Monte a planilha</strong>Colunas: data, produto, quantidade, preço e total.</li>
+<li><strong>Peça as fórmulas para a IA</strong>Use o pedido acima, trocando as colunas pelo seu caso.</li>
+<li><strong>Calcule na planilha</strong>Total por linha, soma geral e soma por produto com SOMASE.</li>
+<li><strong>Compare</strong>Peça a análise para a IA e compare os totais dela com os da planilha.</li>
+</ol>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Fiz a análise das 4 semanas e conferi as contas</span></label></li>
+<li><label><input type="checkbox"><span>Montei uma planilha com fórmulas que funcionam</span></label></li>
+<li><label><input type="checkbox"><span>Comparei os totais da IA com os da planilha</span></label></li>
+</ul>
+</div>
+<p>Quer ir além? Na <a href="prog-08.html">aula 8 de programação</a> você monta um caderno de vendas em Python.</p>
+
+<div class="caixa nota"><span class="rotulo">No mercado de trabalho</span>Organizar números e conferir as contas é pedido em vagas de administração, vendas, turismo e projetos. Quem sabe usar planilha e IA juntas, e confere o resultado, resolve em minutos o que antes levava horas.</div>
+
+<h2>Resumo</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>A IA organiza e explica. A planilha confere a conta</span></label></li>
+<li><label><input type="checkbox"><span>Peça sempre para mostrar as contas</span></label></li>
+<li><label><input type="checkbox"><span>SOMA, MÉDIA, MÁXIMO e SOMASE resolvem quase tudo no começo</span></label></li>
+</ul>
+<div class="ir-alem" id="ir-alem"><div class="rotulo">Para ir além</div><h2>Leia, assista e pratique</h2><p class="mudo">Estes materiais ficam na internet e abrem em outra aba. Mais materiais na <a href="biblioteca.html">Biblioteca</a>.</p><div class="recursos"><a class="recurso" href="https://www.youtube.com/watch?v=6Zm-27vLank" target="_blank" rel="noopener" data-tipo="Vídeo"><span class="tipo tipo-vídeo">Vídeo</span><strong>Como fazer planilha no Google Planilhas</strong><span class="fonte">YouTube</span><span class="desc">Do zero: criar uma tabela e usar soma, subtração, multiplicação e divisão.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.youtube.com/watch?v=NphqRxtjt80" target="_blank" rel="noopener" data-tipo="Vídeo"><span class="tipo tipo-vídeo">Vídeo</span><strong>Google Planilhas para iniciantes: SOMASE</strong><span class="fonte">YouTube</span><span class="desc">Aula sobre somar só o que interessa, como as vendas de um produto.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.ev.org.br/" target="_blank" rel="noopener" data-tipo="Curso"><span class="tipo tipo-curso">Curso</span><strong>Escola Virtual da Fundação Bradesco</strong><span class="fonte">Fundação Bradesco</span><span class="desc">Cursos gratuitos com certificado, entre eles cursos de IA feitos com a Microsoft, Excel e preparação para o trabalho. A partir de 16 anos, cadastro com e-mail ou CPF.</span><span class="idade">A partir de 16 anos</span></a></div></div>
+<label class="feito"><input type="checkbox"> Terminei a aula 5</label>
+<div class="aula-nav"><a href="ia-04.html"><span>Aula anterior</span>Trabalhar com arquivos e fotos</a><a class="prox" href="ia-06.html"><span>Próxima aula</span>Escrever, revisar e traduzir</a></div>
+</div></section>
+
+</main>
+<footer class="rodape"><div class="wrap">
+<div class="rotulo" style="color:var(--broto)">Quem faz</div>
+<div class="logos">
+<span class="lab">Lab Digital da Amazônia</span>
+<a href="sobre.html" title="Caribí Amazônia"><img src="assets/img/caribi.png" alt="Caribí Amazônia"></a>
+<a class="selo-dd" href="sobre.html" title="diversiData"><svg class="logo-dd" viewBox="186 362 710 360" role="img" aria-label="diversiData" xmlns="http://www.w3.org/2000/svg"><text x="540" y="505" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="190" letter-spacing="-3.8" fill="#141414">DIVERSI</text><g transform="translate(245.5 575) scale(19)"><rect x="5.5" y="-1.5" width="25.5" height="5.5" fill="#c4aaf0"/><g fill="#141414"><rect x="0" y="0" width="4.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="4" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="4.02" height="1.02"/><rect x="7" y="0" width="3.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="10" y="1" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="10" y="2" width="1.02" height="1.02"/><rect x="6" y="3" width="5.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="0" width="5.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="14" y="4" width="1.02" height="1.02"/><rect x="14" y="5" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="19" y="0" width="3.02" height="1.02"/><rect x="18" y="1" width="1.02" height="1.02"/><rect x="22" y="1" width="1.02" height="1.02"/><rect x="18" y="2" width="1.02" height="1.02"/><rect x="22" y="2" width="1.02" height="1.02"/><rect x="18" y="3" width="5.02" height="1.02"/><rect x="18" y="4" width="1.02" height="1.02"/><rect x="22" y="4" width="1.02" height="1.02"/><rect x="18" y="5" width="1.02" height="1.02"/><rect x="22" y="5" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="22" y="6" width="1.02" height="1.02"/><rect x="27" y="0" width="1.02" height="1.02"/><rect x="27" y="1" width="1.02" height="1.02"/><rect x="25" y="2" width="5.02" height="1.02"/><rect x="27" y="3" width="1.02" height="1.02"/><rect x="27" y="4" width="1.02" height="1.02"/></g></g></svg></a>
+</div>
+<p style="max-width:760px">Material da 2ª edição do Lab Digital da Amazônia, projeto IA na Floresta, feito com carinho para quatro comunidades indígenas do Amazonas. Co-liderado por Andressa Freires (diversiData) e José Netto (Caribí Amazônia), com parceria institucional do Instituto Unidos pela Terra.</p>
+<p><a href="sobre.html">Quem faz</a> &nbsp;·&nbsp; <a href="quem-ensina.html">Para quem ensina</a> &nbsp;·&nbsp; <a href="abordagem.html">Como este material ensina</a> &nbsp;·&nbsp; <a href="primeiros-passos.html">Primeiros passos no computador</a> &nbsp;·&nbsp; <a href="essencial.html">O essencial</a> &nbsp;·&nbsp; <a href="traducoes.html">Traduções</a> &nbsp;·&nbsp; <a class="so-web" href="instalar.html">Instalar o app</a></p>
+<div class="linha-final"><span>Uso livre para fins educativos e comunitários. Dezembro de 2026.</span><span>Este portal funciona sem internet. As IAs precisam de internet.</span></div>
+</div></footer>
+<script src="assets/js/app.js"></script>
+</body>
+</html>

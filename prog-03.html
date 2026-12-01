@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 3: Conversar com quem usa · IA na Floresta</title>
+<meta name="description" content="Material do Lab Digital da Amazônia: IA no dia a dia, nos estudos, nos negócios locais e no trabalho.">
+<link rel="icon" href="assets/img/icone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3d34">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+<a class="marca" href="index.html" title="Início"><span class="selo">Lab Digital da Amazônia</span><span class="nome">IA na Floresta</span></a>
+<button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Seções"><a href="comece-aqui.html">Comece aqui</a><a href="aula-do-dia.html">Aula do dia</a><a href="deepseek.html">DeepSeek</a><a href="guias.html">Guias</a><a href="exercicios.html">Exercícios</a><a href="programacao.html" class="ativo" aria-current="page">Programação</a><a href="criancas.html">Crianças</a><a href="etica.html">Ética</a><a href="biblioteca.html">Biblioteca</a><a href="mentorias.html">Mentorias</a></nav>
+</div></header>
+<main id="conteudo">
+<section class="hero hero-pagina"><div class="wrap">
+<div class="rotulo">Programação · Aula 3 de 8</div>
+<h1>Conversar com <span class="destaque">quem usa</span></h1>
+<p class="sub">Fazer perguntas com input e transformar a resposta em número.</p>
+
+</div><svg class="rio" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 220 20, 420 110, 720 64 S 1180 20, 1440 58 L1440 120 L0 120 Z" fill="#15302a" opacity=".55"/><path d="M0 92 C 260 52, 520 128, 820 88 S 1240 60, 1440 86 L1440 120 L0 120 Z" fill="#39a46a" opacity=".22"/><path d="M0 104 C 300 84, 600 124, 900 102 S 1300 90, 1440 104 L1440 120 L0 120 Z" fill="#f4f1e9"/></svg></section>
+
+<section class="secao"><div class="wrap estreito">
+
+<div class="objetivo"><span class="rotulo">Objetivo</span><p>Fazer o programa perguntar coisas para a pessoa e usar as respostas.</p></div>
+
+<h2>O comando input pergunta</h2>
+<p>O <code>input</code> mostra uma pergunta e espera a resposta. A resposta fica guardada numa variável.</p>
+<div class="caixa nota"><span class="rotulo">Nesta página</span>Como o programa roda dentro da página, as respostas vão na caixa <strong>Entradas</strong>, embaixo do código, separadas por vírgula. Já deixamos um exemplo preenchido. Troque e rode de novo.</div>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">nome = input("Qual é o seu nome? ")
+print(f"Prazer, {nome}! Bem-vinda ao Lab.")</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="Ana" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+
+<h2>Toda resposta do input é texto</h2>
+<p>Mesmo que a pessoa digite um número, o <code>input</code> entrega um texto. Para fazer conta, é preciso converter:</p>
+<ul>
+<li><code>int(...)</code> transforma em número inteiro: 3, 15, 200.</li>
+<li><code>float(...)</code> transforma em número com ponto: 7.5, 12.90.</li>
+</ul>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="5" aria-label="Código Python">litros = int(input("Quantos litros de açaí? "))
+preco = 12
+total = litros * preco
+print(f"Total: R$ {total}")</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="3" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+<p>Veja o que acontece sem converter: o Python "soma" textos grudando um no outro.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="5" aria-label="Código Python">a = input("Primeiro número: ")
+b = input("Segundo número: ")
+print("Sem converter:", a + b)
+print("Convertendo:", int(a) + int(b))</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="2, 3" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+
+<h2>Um programa útil: calculadora de troco</h2>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="5" aria-label="Código Python">preco = float(input("Preço do produto: "))
+pago = float(input("Quanto o cliente pagou: "))
+troco = pago - preco
+print(f"Troco: R$ {troco:.2f}")</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="7.50, 20" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+<div class="caixa cuidado"><span class="rotulo">Erro comum</span>Se a pessoa digitar letras onde o programa espera número, aparece o erro <code>ValueError</code>. E lembre: número quebrado com ponto, <code>7.50</code>.</div>
+
+<h2>Exercícios</h2>
+<div class="exercicio">
+<div class="cab"><h3>1. Idade daqui a 10 anos</h3><span class="nivel">Semente</span></div>
+<p>Pergunte a idade da pessoa e mostre quantos anos ela terá daqui a 10 anos.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">idade = int(input("Quantos anos você tem? "))</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="15" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">idade = int(input("Quantos anos você tem? "))
+print(f"Daqui a 10 anos você terá {idade + 10} anos.")</pre></details>
+</div>
+<div class="exercicio">
+<div class="cab"><h3>2. Combustível da viagem</h3><span class="nivel">Broto</span></div>
+<p>Pergunte quantos litros de combustível o barco gasta por hora, quantas horas dura a viagem e o preço do litro. Mostre quanto vai custar.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">gasto_hora = float(input("Litros por hora: "))</textarea><div class="entrada">Entradas (separe por vírgula): <input type="text" value="4, 3, 7.20" aria-label="Entradas do programa"></div><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">gasto_hora = float(input("Litros por hora: "))
+horas = float(input("Horas de viagem: "))
+preco_litro = float(input("Preço do litro: "))
+custo = gasto_hora * horas * preco_litro
+print(f"A viagem vai custar R$ {custo:.2f}")</pre></details>
+</div>
+
+<h2>Peça ajuda à IA, do jeito certo</h2>
+<div class="pedido"><div class="pedido-topo"><span class="pedido-titulo">Ideias de programas</span></div><pre>Estou aprendendo Python e já sei usar print, variáveis, contas e input. Me dê 5 ideias de programas pequenos e úteis para a vida na minha comunidade, no Amazonas. Só as ideias, sem o código. Eu quero tentar fazer sozinho.</pre></div>
+
+<h2>Resumo</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span><code>input("pergunta")</code> pergunta e guarda a resposta</span></label></li>
+<li><label><input type="checkbox"><span>A resposta do input é sempre texto</span></label></li>
+<li><label><input type="checkbox"><span><code>int()</code> e <code>float()</code> transformam em número</span></label></li>
+</ul>
+<div class="ir-alem" id="ir-alem"><div class="rotulo">Para ir além</div><h2>Leia, assista e pratique</h2><p class="mudo">Estes materiais ficam na internet e abrem em outra aba. Mais materiais na <a href="biblioteca.html">Biblioteca</a>.</p><div class="recursos"><a class="recurso" href="https://www.youtube.com/playlist?list=PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6" target="_blank" rel="noopener" data-tipo="Vídeo"><span class="tipo tipo-vídeo">Vídeo</span><strong>Curso de Python 3, Mundo 1 (playlist)</strong><span class="fonte">Curso em Vídeo · Gustavo Guanabara</span><span class="desc">O curso de Python mais conhecido do Brasil, gratuito e em português, com exercícios.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.cursoemvideo.com/curso/python-3-mundo-1/" target="_blank" rel="noopener" data-tipo="Curso"><span class="tipo tipo-curso">Curso</span><strong>Python 3, Mundo 1: Fundamentos</strong><span class="fonte">Curso em Vídeo</span><span class="desc">Mesmo curso no site, com exercícios e certificado.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.programiz.com/python-programming/online-compiler/" target="_blank" rel="noopener" data-tipo="Ferramenta"><span class="tipo tipo-ferramenta">Ferramenta</span><strong>Editor de Python online</strong><span class="fonte">Programiz</span><span class="desc">Escreva e rode Python no navegador, sem instalar nada.</span><span class="idade">A partir de 13 anos</span></a></div></div>
+<label class="feito"><input type="checkbox"> Terminei a aula 3</label>
+<div class="aula-nav"><a href="prog-02.html"><span>Aula anterior</span>Variáveis e contas</a><a class="prox" href="prog-04.html"><span>Próxima aula</span>Tomar decisões</a></div>
+</div></section>
+
+</main>
+<footer class="rodape"><div class="wrap">
+<div class="rotulo" style="color:var(--broto)">Quem faz</div>
+<div class="logos">
+<span class="lab">Lab Digital da Amazônia</span>
+<a href="sobre.html" title="Caribí Amazônia"><img src="assets/img/caribi.png" alt="Caribí Amazônia"></a>
+<a class="selo-dd" href="sobre.html" title="diversiData"><svg class="logo-dd" viewBox="186 362 710 360" role="img" aria-label="diversiData" xmlns="http://www.w3.org/2000/svg"><text x="540" y="505" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="190" letter-spacing="-3.8" fill="#141414">DIVERSI</text><g transform="translate(245.5 575) scale(19)"><rect x="5.5" y="-1.5" width="25.5" height="5.5" fill="#c4aaf0"/><g fill="#141414"><rect x="0" y="0" width="4.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="4" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="4.02" height="1.02"/><rect x="7" y="0" width="3.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="10" y="1" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="10" y="2" width="1.02" height="1.02"/><rect x="6" y="3" width="5.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="0" width="5.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="14" y="4" width="1.02" height="1.02"/><rect x="14" y="5" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="19" y="0" width="3.02" height="1.02"/><rect x="18" y="1" width="1.02" height="1.02"/><rect x="22" y="1" width="1.02" height="1.02"/><rect x="18" y="2" width="1.02" height="1.02"/><rect x="22" y="2" width="1.02" height="1.02"/><rect x="18" y="3" width="5.02" height="1.02"/><rect x="18" y="4" width="1.02" height="1.02"/><rect x="22" y="4" width="1.02" height="1.02"/><rect x="18" y="5" width="1.02" height="1.02"/><rect x="22" y="5" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="22" y="6" width="1.02" height="1.02"/><rect x="27" y="0" width="1.02" height="1.02"/><rect x="27" y="1" width="1.02" height="1.02"/><rect x="25" y="2" width="5.02" height="1.02"/><rect x="27" y="3" width="1.02" height="1.02"/><rect x="27" y="4" width="1.02" height="1.02"/></g></g></svg></a>
+</div>
+<p style="max-width:760px">Material da 2ª edição do Lab Digital da Amazônia, projeto IA na Floresta, feito com carinho para quatro comunidades indígenas do Amazonas. Co-liderado por Andressa Freires (diversiData) e José Netto (Caribí Amazônia), com parceria institucional do Instituto Unidos pela Terra.</p>
+<p><a href="sobre.html">Quem faz</a> &nbsp;·&nbsp; <a href="quem-ensina.html">Para quem ensina</a> &nbsp;·&nbsp; <a href="abordagem.html">Como este material ensina</a> &nbsp;·&nbsp; <a href="primeiros-passos.html">Primeiros passos no computador</a> &nbsp;·&nbsp; <a href="essencial.html">O essencial</a> &nbsp;·&nbsp; <a href="traducoes.html">Traduções</a> &nbsp;·&nbsp; <a class="so-web" href="instalar.html">Instalar o app</a></p>
+<div class="linha-final"><span>Uso livre para fins educativos e comunitários. Dezembro de 2026.</span><span>Este portal funciona sem internet. As IAs precisam de internet.</span></div>
+</div></footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/python.js"></script>
+</body>
+</html>

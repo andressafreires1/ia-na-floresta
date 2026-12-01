@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 1: O que é programar · IA na Floresta</title>
+<meta name="description" content="Material do Lab Digital da Amazônia: IA no dia a dia, nos estudos, nos negócios locais e no trabalho.">
+<link rel="icon" href="assets/img/icone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3d34">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+<a class="marca" href="index.html" title="Início"><span class="selo">Lab Digital da Amazônia</span><span class="nome">IA na Floresta</span></a>
+<button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Seções"><a href="comece-aqui.html">Comece aqui</a><a href="aula-do-dia.html">Aula do dia</a><a href="deepseek.html">DeepSeek</a><a href="guias.html">Guias</a><a href="exercicios.html">Exercícios</a><a href="programacao.html" class="ativo" aria-current="page">Programação</a><a href="criancas.html">Crianças</a><a href="etica.html">Ética</a><a href="biblioteca.html">Biblioteca</a><a href="mentorias.html">Mentorias</a></nav>
+</div></header>
+<main id="conteudo">
+<section class="hero hero-pagina"><div class="wrap">
+<div class="rotulo">Programação · Aula 1 de 8</div>
+<h1>O que é <span class="destaque">programar</span></h1>
+<p class="sub">Algoritmos, o primeiro programa e o comando print.</p>
+
+</div><svg class="rio" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 220 20, 420 110, 720 64 S 1180 20, 1440 58 L1440 120 L0 120 Z" fill="#15302a" opacity=".55"/><path d="M0 92 C 260 52, 520 128, 820 88 S 1240 60, 1440 86 L1440 120 L0 120 Z" fill="#39a46a" opacity=".22"/><path d="M0 104 C 300 84, 600 124, 900 102 S 1300 90, 1440 104 L1440 120 L0 120 Z" fill="#f4f1e9"/></svg></section>
+
+<section class="secao"><div class="wrap estreito">
+
+<div class="objetivo"><span class="rotulo">Objetivo</span><p>Entender o que é um algoritmo, escrever o seu primeiro programa e mostrar mensagens na tela.</p></div>
+
+<h2>Um algoritmo é um passo a passo</h2>
+<p>Você já segue algoritmos todos os dias, mesmo sem esse nome. Fazer um suco de cupuaçu, por exemplo:</p>
+<ol>
+<li>Pegar a polpa do cupuaçu.</li>
+<li>Colocar a polpa e a água no liquidificador.</li>
+<li>Bater por um minuto.</li>
+<li>Adoçar a gosto.</li>
+<li>Servir no copo.</li>
+</ol>
+<p>Uma pessoa entende mesmo se faltar um detalhe. O computador não: ele faz <strong>exatamente</strong> o que está escrito, na ordem escrita. Se você esquecer de mandar ligar o liquidificador, ele não liga. Programar é escrever esse passo a passo com muito cuidado, numa língua que o computador entende.</p>
+<div class="caixa dica"><span class="rotulo">Atividade sem computador</span>Em dupla, escreva o passo a passo de uma tarefa da comunidade, como preparar a canoa para sair ou plantar uma muda. A outra pessoa lê e tenta encontrar um passo que ficou faltando.</div>
+
+<h2>O seu primeiro programa</h2>
+<p>Em Python, o comando <code>print</code> mostra uma mensagem na tela. O texto vai entre aspas. Clique em <strong>Rodar</strong>:</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">print("Olá, Lab Digital da Amazônia!")
+print("Eu estou aprendendo a programar.")</textarea><div class="saida" aria-live="polite"></div></div>
+<p>Parabéns, você acabou de programar! O computador leu as duas linhas, uma depois da outra, e fez o que elas mandavam.</p>
+<div class="caixa nota"><span class="rotulo">Experimente</span>Troque o texto entre as aspas e rode de novo. Depois, apague uma das aspas e rode: o Python vai reclamar. Ler os erros também faz parte de programar.</div>
+
+<h2>Texto e número não são a mesma coisa</h2>
+<p>Com aspas, o Python entende que é um texto e mostra como está. Sem aspas, ele faz a conta:</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">print("2 + 3")
+print(2 + 3)
+print(10 * 4)</textarea><div class="saida" aria-live="polite"></div></div>
+
+<h2>Comentários</h2>
+<p>Tudo o que vem depois de <code>#</code> é um comentário: um recado para quem lê o código. O computador ignora.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python"># Este programa dá bom dia
+print("Bom dia, comunidade!")  # mostra a mensagem</textarea><div class="saida" aria-live="polite"></div></div>
+
+<h2>Exercícios</h2>
+<div class="exercicio">
+<div class="cab"><h3>1. Apresentação</h3><span class="nivel">Semente</span></div>
+<p>Faça um programa que mostre três linhas: o seu primeiro nome, a sua comunidade e uma coisa que você gosta de fazer.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">print("Escreva aqui")</textarea><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">print("Meu nome é Ana.")
+print("Eu moro numa comunidade no Amazonas.")
+print("Eu gosto de jogar futebol.")</pre></details>
+</div>
+<div class="exercicio">
+<div class="cab"><h3>2. Calculadora de bolso</h3><span class="nivel">Semente</span></div>
+<p>Use o <code>print</code> para calcular: quanto é 25 vezes 4? E 1.000 dividido por 8? (Em Python, multiplicação é <code>*</code> e divisão é <code>/</code>.)</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">print(25 * 4)</textarea><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">print(25 * 4)
+print(1000 / 8)</pre></details>
+</div>
+
+<h2>Peça ajuda à IA, do jeito certo</h2>
+<div class="pedido"><div class="pedido-topo"><span class="pedido-titulo">Professora de programação</span></div><pre>Seja uma professora de programação paciente. Estou na primeira aula de Python e aprendi o comando print. Me passe 3 exercícios bem fáceis, um de cada vez. Não me dê a resposta: espere eu tentar e me dê só dicas se eu errar.</pre></div>
+
+<h2>Resumo</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span>Algoritmo é um passo a passo, e o computador segue exatamente o que está escrito</span></label></li>
+<li><label><input type="checkbox"><span><code>print("texto")</code> mostra uma mensagem na tela</span></label></li>
+<li><label><input type="checkbox"><span>Com aspas é texto, sem aspas o Python faz a conta</span></label></li>
+<li><label><input type="checkbox"><span><code>#</code> serve para escrever comentários</span></label></li>
+</ul>
+<div class="ir-alem" id="ir-alem"><div class="rotulo">Para ir além</div><h2>Leia, assista e pratique</h2><p class="mudo">Estes materiais ficam na internet e abrem em outra aba. Mais materiais na <a href="biblioteca.html">Biblioteca</a>.</p><div class="recursos"><a class="recurso" href="https://www.youtube.com/playlist?list=PLHz_AreHm4dlKP6QQCekuIPky1CiwmdI6" target="_blank" rel="noopener" data-tipo="Vídeo"><span class="tipo tipo-vídeo">Vídeo</span><strong>Curso de Python 3, Mundo 1 (playlist)</strong><span class="fonte">Curso em Vídeo · Gustavo Guanabara</span><span class="desc">O curso de Python mais conhecido do Brasil, gratuito e em português, com exercícios.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.cursoemvideo.com/curso/python-3-mundo-1/" target="_blank" rel="noopener" data-tipo="Curso"><span class="tipo tipo-curso">Curso</span><strong>Python 3, Mundo 1: Fundamentos</strong><span class="fonte">Curso em Vídeo</span><span class="desc">Mesmo curso no site, com exercícios e certificado.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.programiz.com/python-programming/online-compiler/" target="_blank" rel="noopener" data-tipo="Ferramenta"><span class="tipo tipo-ferramenta">Ferramenta</span><strong>Editor de Python online</strong><span class="fonte">Programiz</span><span class="desc">Escreva e rode Python no navegador, sem instalar nada.</span><span class="idade">A partir de 13 anos</span></a></div></div>
+<label class="feito"><input type="checkbox"> Terminei a aula 1</label>
+<div class="aula-nav"><a href="programacao.html"><span>Voltar</span>Todas as aulas</a><a class="prox" href="prog-02.html"><span>Próxima aula</span>Variáveis e contas</a></div>
+</div></section>
+
+</main>
+<footer class="rodape"><div class="wrap">
+<div class="rotulo" style="color:var(--broto)">Quem faz</div>
+<div class="logos">
+<span class="lab">Lab Digital da Amazônia</span>
+<a href="sobre.html" title="Caribí Amazônia"><img src="assets/img/caribi.png" alt="Caribí Amazônia"></a>
+<a class="selo-dd" href="sobre.html" title="diversiData"><svg class="logo-dd" viewBox="186 362 710 360" role="img" aria-label="diversiData" xmlns="http://www.w3.org/2000/svg"><text x="540" y="505" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="190" letter-spacing="-3.8" fill="#141414">DIVERSI</text><g transform="translate(245.5 575) scale(19)"><rect x="5.5" y="-1.5" width="25.5" height="5.5" fill="#c4aaf0"/><g fill="#141414"><rect x="0" y="0" width="4.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="4" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="4.02" height="1.02"/><rect x="7" y="0" width="3.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="10" y="1" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="10" y="2" width="1.02" height="1.02"/><rect x="6" y="3" width="5.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="0" width="5.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="14" y="4" width="1.02" height="1.02"/><rect x="14" y="5" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="19" y="0" width="3.02" height="1.02"/><rect x="18" y="1" width="1.02" height="1.02"/><rect x="22" y="1" width="1.02" height="1.02"/><rect x="18" y="2" width="1.02" height="1.02"/><rect x="22" y="2" width="1.02" height="1.02"/><rect x="18" y="3" width="5.02" height="1.02"/><rect x="18" y="4" width="1.02" height="1.02"/><rect x="22" y="4" width="1.02" height="1.02"/><rect x="18" y="5" width="1.02" height="1.02"/><rect x="22" y="5" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="22" y="6" width="1.02" height="1.02"/><rect x="27" y="0" width="1.02" height="1.02"/><rect x="27" y="1" width="1.02" height="1.02"/><rect x="25" y="2" width="5.02" height="1.02"/><rect x="27" y="3" width="1.02" height="1.02"/><rect x="27" y="4" width="1.02" height="1.02"/></g></g></svg></a>
+</div>
+<p style="max-width:760px">Material da 2ª edição do Lab Digital da Amazônia, projeto IA na Floresta, feito com carinho para quatro comunidades indígenas do Amazonas. Co-liderado por Andressa Freires (diversiData) e José Netto (Caribí Amazônia), com parceria institucional do Instituto Unidos pela Terra.</p>
+<p><a href="sobre.html">Quem faz</a> &nbsp;·&nbsp; <a href="quem-ensina.html">Para quem ensina</a> &nbsp;·&nbsp; <a href="abordagem.html">Como este material ensina</a> &nbsp;·&nbsp; <a href="primeiros-passos.html">Primeiros passos no computador</a> &nbsp;·&nbsp; <a href="essencial.html">O essencial</a> &nbsp;·&nbsp; <a href="traducoes.html">Traduções</a> &nbsp;·&nbsp; <a class="so-web" href="instalar.html">Instalar o app</a></p>
+<div class="linha-final"><span>Uso livre para fins educativos e comunitários. Dezembro de 2026.</span><span>Este portal funciona sem internet. As IAs precisam de internet.</span></div>
+</div></footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/python.js"></script>
+</body>
+</html>

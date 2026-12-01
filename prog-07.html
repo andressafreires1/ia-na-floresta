@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aula 7: Funções · IA na Floresta</title>
+<meta name="description" content="Material do Lab Digital da Amazônia: IA no dia a dia, nos estudos, nos negócios locais e no trabalho.">
+<link rel="icon" href="assets/img/icone.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d3d34">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="stylesheet" href="assets/css/estilo.css">
+</head>
+<body>
+<header class="topo"><div class="wrap">
+<a class="marca" href="index.html" title="Início"><span class="selo">Lab Digital da Amazônia</span><span class="nome">IA na Floresta</span></a>
+<button class="btn-menu" type="button" aria-expanded="false" aria-controls="menu">Menu</button>
+<nav class="menu" id="menu" aria-label="Seções"><a href="comece-aqui.html">Comece aqui</a><a href="aula-do-dia.html">Aula do dia</a><a href="deepseek.html">DeepSeek</a><a href="guias.html">Guias</a><a href="exercicios.html">Exercícios</a><a href="programacao.html" class="ativo" aria-current="page">Programação</a><a href="criancas.html">Crianças</a><a href="etica.html">Ética</a><a href="biblioteca.html">Biblioteca</a><a href="mentorias.html">Mentorias</a></nav>
+</div></header>
+<main id="conteudo">
+<section class="hero hero-pagina"><div class="wrap">
+<div class="rotulo">Programação · Aula 7 de 8</div>
+<h1><span class="destaque">Funções</span></h1>
+<p class="sub">Criar os seus próprios comandos para usar quantas vezes quiser.</p>
+
+</div><svg class="rio" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C 220 20, 420 110, 720 64 S 1180 20, 1440 58 L1440 120 L0 120 Z" fill="#15302a" opacity=".55"/><path d="M0 92 C 260 52, 520 128, 820 88 S 1240 60, 1440 86 L1440 120 L0 120 Z" fill="#39a46a" opacity=".22"/><path d="M0 104 C 300 84, 600 124, 900 102 S 1300 90, 1440 104 L1440 120 L0 120 Z" fill="#f4f1e9"/></svg></section>
+
+<section class="secao"><div class="wrap estreito">
+
+<div class="objetivo"><span class="rotulo">Objetivo</span><p>Criar funções que recebem informações e devolvem resultados, para organizar o código e não repetir trabalho.</p></div>
+
+<h2>Uma função é uma receita com nome</h2>
+<p>Você já usou funções prontas: <code>print</code>, <code>input</code>, <code>len</code>. Agora vai criar as suas, com <code>def</code>. Primeiro você ensina a receita, depois usa quantas vezes quiser.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="7" aria-label="Código Python">def boas_vindas(nome):
+    print(f"Seja bem-vindo à comunidade, {nome}!")
+
+boas_vindas("Ana")
+boas_vindas("Carlos")
+boas_vindas("Dona Rosa")</textarea><div class="saida" aria-live="polite"></div></div>
+<p>O <code>nome</code> entre parênteses é um <strong>parâmetro</strong>: uma informação que a função recebe para trabalhar.</p>
+
+<h2>Funções que devolvem um resultado</h2>
+<p>Com <code>return</code>, a função devolve um valor que você pode guardar e usar depois. Exemplo: o preço justo de uma peça de artesanato.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="8" aria-label="Código Python">def preco_justo(material, horas, valor_hora):
+    return material + horas * valor_hora
+
+cesta = preco_justo(15, 6, 12)
+colar = preco_justo(5, 2, 12)
+print(f"Cesta: R$ {cesta}")
+print(f"Colar: R$ {colar}")</textarea><div class="saida" aria-live="polite"></div></div>
+
+<h2>Valor que já vem preenchido</h2>
+<p>Um parâmetro pode ter um valor padrão. Se você não informar, a função usa esse valor.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="6" aria-label="Código Python">def com_frete(valor, frete=5):
+    return valor + frete
+
+print(com_frete(87))
+print(com_frete(87, 12))</textarea><div class="saida" aria-live="polite"></div></div>
+
+<h2>Exercícios</h2>
+<div class="exercicio">
+<div class="cab"><h3>1. Aprovado ou não</h3><span class="nivel">Broto</span></div>
+<p>Crie a função <code>situacao(n1, n2, n3)</code> que calcula a média das três notas e devolve "Aprovado" se a média for 6 ou mais, e "Recuperação" se for menor.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="5" aria-label="Código Python">def situacao(n1, n2, n3):
+    media = (n1 + n2 + n3) / 3
+
+print(situacao(7, 8, 5))</textarea><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">def situacao(n1, n2, n3):
+    media = (n1 + n2 + n3) / 3
+    if media &gt;= 6:
+        return "Aprovado"
+    else:
+        return "Recuperação"
+
+print(situacao(7, 8, 5))
+print(situacao(4, 5, 6))</pre></details>
+</div>
+<div class="exercicio">
+<div class="cab"><h3>2. Reais para dólares</h3><span class="nivel">Broto</span></div>
+<p>Turistas perguntam o preço em dólares. Crie a função <code>em_dolar(reais, cotacao)</code> que devolve o valor convertido com duas casas. A cotação muda todo dia: confira o valor do dia antes de usar.</p>
+<div class="codigo"><div class="codigo-topo"><span class="rotulo">Python</span></div><textarea spellcheck="false" rows="4" aria-label="Código Python">def em_dolar(reais, cotacao):
+    pass</textarea><div class="saida" aria-live="polite"></div></div>
+<details class="resposta"><summary>Ver uma resposta possível</summary><pre class="mostrar">def em_dolar(reais, cotacao):
+    return round(reais / cotacao, 2)
+
+print(em_dolar(87, 5.40))   # use a cotação do dia</pre></details>
+</div>
+
+<h2>Peça ajuda à IA, do jeito certo</h2>
+<div class="pedido"><div class="pedido-topo"><span class="pedido-titulo">Melhorar o meu código</span></div><pre>Escrevi este código em Python. Ele funciona, mas quero aprender a deixar mais organizado usando funções. Me dê 2 sugestões, explicando por quê, e deixe que eu mesmo faça as mudanças.
+<span class="troque">cole o seu código</span></pre></div>
+
+<h2>Resumo</h2>
+<ul class="checklist">
+<li><label><input type="checkbox"><span><code>def nome(parametros):</code> cria uma função</span></label></li>
+<li><label><input type="checkbox"><span><code>return</code> devolve um resultado</span></label></li>
+<li><label><input type="checkbox"><span>Parâmetro pode ter valor padrão: <code>frete=5</code></span></label></li>
+</ul>
+<div class="ir-alem" id="ir-alem"><div class="rotulo">Para ir além</div><h2>Leia, assista e pratique</h2><p class="mudo">Estes materiais ficam na internet e abrem em outra aba. Mais materiais na <a href="biblioteca.html">Biblioteca</a>.</p><div class="recursos"><a class="recurso" href="https://www.cursoemvideo.com/curso/python-3-mundo-2/" target="_blank" rel="noopener" data-tipo="Curso"><span class="tipo tipo-curso">Curso</span><strong>Python 3, Mundo 2: Estruturas de controle</strong><span class="fonte">Curso em Vídeo</span><span class="desc">if, for e while, com muitos exercícios.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.youtube.com/playlist?list=PLUukMN0DTKCtbzhbYe2jdF4cr8MOWClXc" target="_blank" rel="noopener" data-tipo="Vídeo"><span class="tipo tipo-vídeo">Vídeo</span><strong>Python para Zumbis (playlist)</strong><span class="fonte">Fernando Masanori · YouTube</span><span class="desc">Curso clássico de Python para quem está começando, em português.</span><span class="idade">A partir de 13 anos</span></a><a class="recurso" href="https://www.programiz.com/python-programming/online-compiler/" target="_blank" rel="noopener" data-tipo="Ferramenta"><span class="tipo tipo-ferramenta">Ferramenta</span><strong>Editor de Python online</strong><span class="fonte">Programiz</span><span class="desc">Escreva e rode Python no navegador, sem instalar nada.</span><span class="idade">A partir de 13 anos</span></a></div></div>
+<label class="feito"><input type="checkbox"> Terminei a aula 7</label>
+<div class="aula-nav"><a href="prog-06.html"><span>Aula anterior</span>Listas</a><a class="prox" href="prog-08.html"><span>Próxima aula</span>Projeto: caderno de vendas</a></div>
+</div></section>
+
+</main>
+<footer class="rodape"><div class="wrap">
+<div class="rotulo" style="color:var(--broto)">Quem faz</div>
+<div class="logos">
+<span class="lab">Lab Digital da Amazônia</span>
+<a href="sobre.html" title="Caribí Amazônia"><img src="assets/img/caribi.png" alt="Caribí Amazônia"></a>
+<a class="selo-dd" href="sobre.html" title="diversiData"><svg class="logo-dd" viewBox="186 362 710 360" role="img" aria-label="diversiData" xmlns="http://www.w3.org/2000/svg"><text x="540" y="505" text-anchor="middle" font-family="DM Sans, sans-serif" font-weight="800" font-size="190" letter-spacing="-3.8" fill="#141414">DIVERSI</text><g transform="translate(245.5 575) scale(19)"><rect x="5.5" y="-1.5" width="25.5" height="5.5" fill="#c4aaf0"/><g fill="#141414"><rect x="0" y="0" width="4.02" height="1.02"/><rect x="0" y="1" width="1.02" height="1.02"/><rect x="4" y="1" width="1.02" height="1.02"/><rect x="0" y="2" width="1.02" height="1.02"/><rect x="4" y="2" width="1.02" height="1.02"/><rect x="0" y="3" width="1.02" height="1.02"/><rect x="4" y="3" width="1.02" height="1.02"/><rect x="0" y="4" width="1.02" height="1.02"/><rect x="4" y="4" width="1.02" height="1.02"/><rect x="0" y="5" width="1.02" height="1.02"/><rect x="4" y="5" width="1.02" height="1.02"/><rect x="0" y="6" width="4.02" height="1.02"/><rect x="7" y="0" width="3.02" height="1.02"/><rect x="6" y="1" width="1.02" height="1.02"/><rect x="10" y="1" width="1.02" height="1.02"/><rect x="6" y="2" width="1.02" height="1.02"/><rect x="10" y="2" width="1.02" height="1.02"/><rect x="6" y="3" width="5.02" height="1.02"/><rect x="6" y="4" width="1.02" height="1.02"/><rect x="10" y="4" width="1.02" height="1.02"/><rect x="6" y="5" width="1.02" height="1.02"/><rect x="10" y="5" width="1.02" height="1.02"/><rect x="6" y="6" width="1.02" height="1.02"/><rect x="10" y="6" width="1.02" height="1.02"/><rect x="12" y="0" width="5.02" height="1.02"/><rect x="14" y="1" width="1.02" height="1.02"/><rect x="14" y="2" width="1.02" height="1.02"/><rect x="14" y="3" width="1.02" height="1.02"/><rect x="14" y="4" width="1.02" height="1.02"/><rect x="14" y="5" width="1.02" height="1.02"/><rect x="14" y="6" width="1.02" height="1.02"/><rect x="19" y="0" width="3.02" height="1.02"/><rect x="18" y="1" width="1.02" height="1.02"/><rect x="22" y="1" width="1.02" height="1.02"/><rect x="18" y="2" width="1.02" height="1.02"/><rect x="22" y="2" width="1.02" height="1.02"/><rect x="18" y="3" width="5.02" height="1.02"/><rect x="18" y="4" width="1.02" height="1.02"/><rect x="22" y="4" width="1.02" height="1.02"/><rect x="18" y="5" width="1.02" height="1.02"/><rect x="22" y="5" width="1.02" height="1.02"/><rect x="18" y="6" width="1.02" height="1.02"/><rect x="22" y="6" width="1.02" height="1.02"/><rect x="27" y="0" width="1.02" height="1.02"/><rect x="27" y="1" width="1.02" height="1.02"/><rect x="25" y="2" width="5.02" height="1.02"/><rect x="27" y="3" width="1.02" height="1.02"/><rect x="27" y="4" width="1.02" height="1.02"/></g></g></svg></a>
+</div>
+<p style="max-width:760px">Material da 2ª edição do Lab Digital da Amazônia, projeto IA na Floresta, feito com carinho para quatro comunidades indígenas do Amazonas. Co-liderado por Andressa Freires (diversiData) e José Netto (Caribí Amazônia), com parceria institucional do Instituto Unidos pela Terra.</p>
+<p><a href="sobre.html">Quem faz</a> &nbsp;·&nbsp; <a href="quem-ensina.html">Para quem ensina</a> &nbsp;·&nbsp; <a href="abordagem.html">Como este material ensina</a> &nbsp;·&nbsp; <a href="primeiros-passos.html">Primeiros passos no computador</a> &nbsp;·&nbsp; <a href="essencial.html">O essencial</a> &nbsp;·&nbsp; <a href="traducoes.html">Traduções</a> &nbsp;·&nbsp; <a class="so-web" href="instalar.html">Instalar o app</a></p>
+<div class="linha-final"><span>Uso livre para fins educativos e comunitários. Dezembro de 2026.</span><span>Este portal funciona sem internet. As IAs precisam de internet.</span></div>
+</div></footer>
+<script src="assets/js/app.js"></script>
+<script src="assets/js/python.js"></script>
+</body>
+</html>
