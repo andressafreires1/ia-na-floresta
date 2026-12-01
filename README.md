@@ -1,6 +1,6 @@
 # IA na Floresta · Lab Digital da Amazônia
 
-Portal de inteligência artificial da 2ª edição do Lab Digital da Amazônia (dezembro de 2026), feito para quatro comunidades indígenas do Amazonas e para todas as idades.
+Portal ilustrado de inteligência artificial da 2ª edição do Lab Digital da Amazônia (dezembro de 2026), feito para quatro comunidades indígenas do Amazonas e para todas as idades.
 
 **Acesse:** https://andressafreires1.github.io/ia-na-floresta/
 
@@ -8,6 +8,7 @@ O portal pode ser instalado como aplicativo no celular ou no computador e, depoi
 
 ## O que tem
 - Oficina de 2 horas para quem empreende em turismo, artesanato, hospedagem, restaurante e moda
+- Ferramentas que funcionam sem internet: caderno de vendas, preço justo, catálogo e cardápio para o WhatsApp e cartões de estudo
 - Trilha IA no DeepSeek, com 8 aulas
 - 4 guias com 117 pedidos prontos, exercícios e projeto final
 - 8 aulas de programação em Python
